@@ -54,7 +54,7 @@ const Navbar: React.FC = () => {
         </Link>
 
 
-        {/* Desktop Nav - Changed breakpoint to lg for tablet responsiveness */}
+        {/* Desktop Nav */}
         <div className="hidden lg:flex items-center space-x-1 xl:space-x-2 bg-navy-800/50 p-1.5 rounded-full border border-white/5 backdrop-blur-md">
           {NAV_ITEMS.map((item) => (
             <Link
@@ -71,9 +71,9 @@ const Navbar: React.FC = () => {
           <div className="w-px h-6 bg-white/10 mx-2"></div>
           <Link
             to="/contact"
-            className="px-5 xl:px-6 py-2 bg-transparent border border-gold-500 text-gold-500 text-sm font-medium hover:bg-gold-500 hover:text-navy-900 transition-all duration-300 uppercase tracking-wider rounded-full whitespace-nowrap"
+            className="px-5 xl:px-6 py-2 bg-gold-500 text-navy-900 text-sm font-bold hover:bg-white hover:text-navy-900 transition-all duration-300 uppercase tracking-wider rounded-full whitespace-nowrap shadow-md"
           >
-            Consultation
+            Contact
           </Link>
         </div>
 
@@ -101,9 +101,9 @@ const Navbar: React.FC = () => {
             ))}
             <Link
               to="/contact"
-              className="text-center px-5 py-3 border border-gold-500 text-gold-500 text-base font-medium uppercase mt-4 rounded-full hover:bg-gold-500 hover:text-navy-900 transition-colors"
+              className="text-center px-5 py-3 bg-gold-500 text-navy-900 text-base font-bold uppercase mt-4 rounded-full hover:bg-white transition-colors shadow-md"
             >
-              Request Consultation
+              Contact Us
             </Link>
           </div>
         </div>

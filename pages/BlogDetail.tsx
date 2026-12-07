@@ -22,8 +22,8 @@ const BlogDetail: React.FC = () => {
           text: post.excerpt,
           url: currentUrl,
         });
-      } catch (error) {
-        console.log('Error sharing:', error);
+      } catch {
+        // User cancelled share or share failed silently
       }
     } else {
       handleCopyLink();
@@ -154,7 +154,7 @@ const BlogDetail: React.FC = () => {
                   </h4>
                   <div className="flex flex-wrap gap-2">
                      {post.tags.map((tag, idx) => (
-                        <span key={idx} className="px-4 py-2 bg-neutral-100 text-navy-800 text-sm font-medium rounded-lg hover:bg-neutral-200 transition-colors cursor-default">
+                        <span key={idx} className="px-4 py-2 bg-neutral-100 text-navy-800 text-sm font-medium rounded-full hover:bg-neutral-200 transition-colors cursor-default">
                            #{tag}
                         </span>
                      ))}

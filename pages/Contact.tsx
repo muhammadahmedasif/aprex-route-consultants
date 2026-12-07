@@ -19,7 +19,8 @@ const Contact: React.FC = () => {
     visaCategory: 'Study Visa Guidance',
     country: '',
     details: '',
-    agreed: false
+    agreed: false,
+    _hp: ''
   });
 
   // 2. Handle input changes
@@ -75,16 +76,15 @@ const Contact: React.FC = () => {
         body: JSON.stringify(formData),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => null);
 
-      if (response.ok && result.success) {
+      if (response.ok && result?.success) {
         setSubmitted(true);
       } else {
-        setError(result.error || 'Something went wrong. Please try again.');
+        setError(result?.error || 'Unable to submit your request at this time. Please try again later.');
       }
-    } catch (err) {
-      console.error(err);
-      setError('Failed to connect to the server. Please ensure the backend is running.');
+    } catch {
+      setError('Unable to submit your request at this time. Please check your internet connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -95,8 +95,8 @@ const Contact: React.FC = () => {
       <div className="bg-navy-900 py-20 text-center rounded-b-[3rem] shadow-xl relative overflow-hidden shrink-0">
         <div className="absolute inset-0 bg-gold-500/10"></div>
         <div className="container mx-auto px-6 relative z-10">
-          <h1 className="text-4xl md:text-4xl font-serif text-white mb-4 animate-fade-in-up">Consultation Request</h1>
-          <p className="text-neutral-300 text-lg animate-fade-in-up delay-100">Submit your details to request a professional consultation.</p>
+          <h1 className="text-4xl md:text-5xl font-serif text-white mb-4 animate-fade-in-up">Contact & Consultation</h1>
+          <p className="text-neutral-300 text-lg animate-fade-in-up delay-100">Reach our Lahore office directly or submit your assessment details below.</p>
         </div>
       </div>
 
@@ -163,6 +163,17 @@ const Contact: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-8">
+                {/* Anti-bot honeypot field */}
+                <input
+                  type="text"
+                  name="_hp"
+                  value={formData._hp}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  style={{ display: 'none' }}
+                  aria-hidden="true"
+                />
                 <div className="grid md:grid-cols-2 gap-8">
                   <div className="group">
                     <label className="block text-xs uppercase tracking-wider text-navy-900 font-bold mb-3 ml-4">First Name</label>
@@ -223,9 +234,9 @@ const Contact: React.FC = () => {
                     <div className="relative">
                       <select name="visaCategory" value={formData.visaCategory} onChange={handleChange} className="w-full bg-neutral-50 border-2 border-neutral-200 px-6 py-4 rounded-full text-navy-900 font-medium focus:outline-none focus:border-gold-500 appearance-none cursor-pointer">
                         <option>Study Visa Guidance</option>
-                        <option>Work Visa Assistance</option>
                         <option>Visit / Tourist Visa</option>
                         <option>Family Sponsorship</option>
+                        <option>Permanent Residency & Settlement</option>
                         <option>Business Investment</option>
                         <option>Other Inquiry</option>
                       </select>
@@ -261,8 +272,9 @@ const Contact: React.FC = () => {
                 </div>
 
                 {error && (
-                  <div className="p-4 bg-red-50 text-red-600 rounded-xl text-sm border border-red-100 flex items-center gap-3">
-                    <AlertCircle className="w-5 h-5" /> {error}
+                  <div className="p-4 bg-red-50 text-red-600 rounded-full text-sm border border-red-100 flex items-center justify-center gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{error}</span>
                   </div>
                 )}
 

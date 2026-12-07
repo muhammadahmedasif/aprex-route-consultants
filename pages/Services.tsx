@@ -41,7 +41,7 @@ const Services: React.FC = () => {
               
               <Link 
                 to={`/services/${service.id}`}
-                className="w-full py-4 rounded-xl border border-neutral-200 text-navy-900 font-medium hover:bg-gold-500 hover:border-gold-500 hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group"
+                className="w-full py-4 rounded-full border border-neutral-200 text-navy-900 font-medium hover:bg-gold-500 hover:border-gold-500 hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group shadow-xs"
               >
                 View Service Details 
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

@@ -165,7 +165,7 @@ const SuccessStoryDetail: React.FC = () => {
               </p>
               <Link
                 to="/contact"
-                className="block w-full py-4 bg-navy-900 text-white font-bold uppercase tracking-widest text-xs rounded-xl hover:bg-gold-500 hover:text-navy-900 transition-colors shadow-lg"
+                className="block w-full py-4 bg-navy-900 text-white font-bold uppercase tracking-widest text-xs rounded-full hover:bg-gold-500 hover:text-navy-900 transition-colors shadow-lg text-center"
               >
                 Book Consultation
               </Link>

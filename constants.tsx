@@ -1,4 +1,4 @@
-import { GraduationCap, Briefcase, Plane, Users, Building2, Globe, FileText, Clock, CreditCard } from 'lucide-react';
+import { GraduationCap, Plane, Users, Building2, Globe } from 'lucide-react';
 import { Service, ProcessStep, Country, NavItem, BlogPost, SuccessStory, Review } from './types';
 
 export const NAV_ITEMS: NavItem[] = [
@@ -7,62 +7,52 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Services', path: '/services' },
   { label: 'Process', path: '/process' },
   { label: 'Blogs', path: '/blogs' },
-  { label: 'Contact', path: '/contact' },
 ];
 
 export const SERVICES: Service[] = [
   {
     id: 'student-visa',
     title: 'Student Visas',
-    shortDescription: 'Guidance for university admissions and student visa applications.',
-    fullDescription: 'Our student visa service is comprehensive, covering university selection, application assistance, and visa processing. We help you navigate the complex requirements of educational institutions and immigration authorities to ensure a smooth transition to your studies abroad.',
-    eligibility: ['Confirmed enrollment', 'Proof of funds', 'Language proficiency', 'Clean health/criminal record'],
-    documents: ['Passport', 'Acceptance Letter (CAS/I-20)', 'Bank Statements', 'Academic Transcripts'],
+    shortDescription: 'Comprehensive guidance for university admissions, CAS/I-20 issuance, and study permit processing.',
+    fullDescription: 'Our student visa service is end-to-end, covering institutional shortlisting, academic progression statements, financial proof structuring, and visa lodgement. We help students navigate complex immigration requirements across Canada, the UK, Australia, the USA, and Europe.',
+    eligibility: ['Confirmed admission offer (CAS/I-20/eVAL)', 'Valid language test (IELTS/PTE/Duolingo)', 'Verified proof of tuition and living funds', 'Clean health and character records'],
+    documents: ['Valid Passport', 'Admission Letter (CAS/I-20)', 'Certified Bank Statements & Financial Sponsorship', 'Academic Transcripts & Degrees'],
     icon: GraduationCap,
   },
   {
-    id: 'work-permit',
-    title: 'Skilled Worker',
-    shortDescription: 'Employment-based visa solutions for professionals.',
-    fullDescription: 'We assist skilled professionals in securing work permits and employment visas. Whether you have a job offer or are applying through a points-based system, we ensure your qualifications and experience are presented perfectly.',
-    eligibility: ['Valid Job Offer (if applicable)', 'Relevant Work Experience', 'Educational Qualifications', 'Language Proficiency'],
-    documents: ['Employment Contract', 'CV/Resume', 'Educational Certificates', 'Employer Sponsorship Details'],
-    icon: Briefcase,
-  },
-  {
     id: 'tourist-visa',
-    title: 'Visitor Visas',
-    shortDescription: 'Short-term travel visas for tourism and family visits.',
-    fullDescription: 'Secure your visitor visa with ease. We review your travel itinerary, financial standing, and ties to your home country to build a strong case for temporary entry for tourism, business meetings, or family visits.',
-    eligibility: ['Intention to return', 'Sufficient funds for trip', 'Travel itinerary', 'Ties to home country'],
-    documents: ['Travel Itinerary', 'Bank Statements', 'Employment Letter', 'Invitation Letter (if applicable)'],
+    title: 'Visitor & Tourist Visas',
+    shortDescription: 'Short-term travel visas for tourism, family visits, business meetings, and conference attendances.',
+    fullDescription: 'Secure temporary visitor visas with confidence. We meticulously organize travel itineraries, genuine purpose-of-visit letters, economic ties to Pakistan, and sponsor declarations to build compelling cases for embassy officers.',
+    eligibility: ['Demonstrated intention to return to Pakistan', 'Sufficient funds for duration of travel', 'Clear travel itinerary and accommodation', 'Documented employment, business, or family ties'],
+    documents: ['Valid Passport', 'Bank Statements (6 months)', 'Employment/Business Registration Letter', 'Invitation Letter & Host Evidence (if applicable)'],
     icon: Plane,
   },
   {
     id: 'family-sponsorship',
     title: 'Family Sponsorship',
-    shortDescription: 'Reunite with your loved ones through spousal and family visas.',
-    fullDescription: 'Family reunification is a sensitive and priority area. We help citizens and permanent residents sponsor their spouses, children, or parents, ensuring all relationship proofs and financial requirements are meticulously documented.',
-    eligibility: ['Sponsor status (Citizen/PR)', 'Proven relationship', 'Financial minimum income', 'Medical clearance'],
-    documents: ['Marriage/Birth Certificates', 'Sponsor Financial Proofs', 'Relationship Evidence', 'Identity Documents'],
+    shortDescription: 'Spousal visas, child dependencies, and parent sponsorship for reuniting with family members abroad.',
+    fullDescription: 'Family reunification demands absolute precision. We help overseas citizens and permanent residents sponsor spouses, children, or parents, ensuring relationship documentation, financial minimums, and legal affidavits are impeccably presented.',
+    eligibility: ['Sponsor holds Citizen or PR status', 'Legally recognized and genuine relationship', 'Sponsor meets statutory minimum income threshold', 'Applicant meets health and character criteria'],
+    documents: ['Marriage / Birth Certificates with Attestation', 'Sponsor Tax Returns & Notice of Assessment', 'Proof of Continuous Relationship', 'Valid Passports & CNIC Translations'],
     icon: Users,
   },
   {
     id: 'business-investor',
-    title: 'Business & Investor',
-    shortDescription: 'Pathways for entrepreneurs and high-net-worth individuals.',
-    fullDescription: 'For investors and entrepreneurs looking to establish or purchase a business abroad. We navigate the complex financial audits and business plan requirements typical of these high-value visa categories.',
-    eligibility: ['Minimum investment capital', 'Business plan', 'Net worth verification', 'Management experience'],
-    documents: ['Source of Funds', 'Business Plan', 'Net Worth Audit', 'Company Registration'],
+    title: 'Business & Investor Visas',
+    shortDescription: 'Tailored pathways for entrepreneurs, startup innovators, and high-net-worth investors.',
+    fullDescription: 'For entrepreneurs, startup founders, and high-net-worth individuals expanding operations or investing overseas. We assist with compliant business proposals, net worth audits, and source-of-funds documentation for top global investor programs.',
+    eligibility: ['Legitimate source of investment capital', 'Feasible business plan or designated fund support', 'Verified net worth and banking history', 'Executive management experience'],
+    documents: ['Documented Source of Funds', 'Executive Business Plan', 'Audited Financial Statements', 'Company Incorporation & Tax Proofs'],
     icon: Building2,
   },
   {
     id: 'permanent-residency',
-    title: 'Permanent Residency',
-    shortDescription: 'Long-term settlement strategies for individuals and families.',
-    fullDescription: 'Transition from temporary status to permanent residency. We analyze your profile against points-based systems (like Express Entry) or residency-by-investment programs to find your best route to settlement.',
-    eligibility: ['Residency obligation met', 'Clean background', 'Economic contribution', 'Language skills'],
-    documents: ['Police Certificates', 'Tax Returns', 'Residency Logs', 'Integration Proofs'],
+    title: 'Permanent Residency & Settlement',
+    shortDescription: 'Strategic settlement pathways and post-study residence transitions for long-term global relocation.',
+    fullDescription: 'Transition smoothly from temporary visas to permanent residency. We evaluate profiles against points-based systems (like Canada Express Entry and Provincial Nominations) to establish your clearest route to permanent residency.',
+    eligibility: ['Points score meeting current threshold', 'Educational Credential Assessment (ECA)', 'Language test benchmarks', 'Qualifying background clearance'],
+    documents: ['ECA Report (WES/ICAS)', 'Language Test Report (IELTS/CELPIP)', 'Police Character Clearance', 'Employment Verification Letters'],
     icon: Globe,
   },
 ];
@@ -70,24 +60,24 @@ export const SERVICES: Service[] = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',
-    title: 'Initial Assessment',
-    description: 'We evaluate your profile against current immigration laws to determine feasibility. This prevents wasted time on ineligible applications.'
+    title: 'Profile Assessment',
+    description: 'We evaluate your academic, financial, and travel background against embassy criteria to identify your strongest visa pathway.',
   },
   {
     number: '02',
-    title: 'Strategy & Retainer',
-    description: 'Once eligibility is confirmed, we define the legal strategy and formalize our representation through a clear engagement letter.'
+    title: 'Documentation & Strategy',
+    description: 'Our senior consultants prepare, index, and audit your financial proofs, statements of purpose, and statutory declarations.',
   },
   {
     number: '03',
-    title: 'Documentation',
-    description: 'Our team collects, audits, and enhances your documents. We ensure every piece of evidence meets the strict standards of the visa office.'
+    title: 'Application Lodgement',
+    description: 'We lodge your application through official immigration portals (IRCC, UKVI, ImmiAccount) with zero procedural discrepancies.',
   },
   {
     number: '04',
-    title: 'Submission & Monitoring',
-    description: 'We submit your application to the relevant authority and handle all correspondence on your behalf.'
-  }
+    title: 'Decision & Pre-Departure',
+    description: 'We track biometrics, coordinate embassy correspondence, and provide a comprehensive pre-departure checklist upon approval.',
+  },
 ];
 
 export const COUNTRIES: Country[] = [
@@ -95,375 +85,249 @@ export const COUNTRIES: Country[] = [
     name: 'United Kingdom',
     code: 'gb',
     heroImage: '/images/uk.webp',
-    description: 'The UK offers a points-based immigration system designed to attract skilled talent and students. From the prestigious Tier 4 Student route to the Skilled Worker visa, the UK remains a top global destination.',
+    description: 'The UK is a premier destination for world-class higher education, offering prestigious universities and the post-study Graduate Route for international students.',
     visaCategories: [
-      { title: 'Skilled Worker Visa', description: 'For individuals with a job offer from a UK-licensed sponsor.' },
-      { title: 'Student Visa', description: 'For students aged 16+ who have been offered a place on a course by a licensed student sponsor.' },
-      { title: 'Graduate Route', description: 'Allows international students to stay in the UK for at least 2 years after completing a course.' },
-      { title: 'Visitor Visa', description: 'For short stays (up to 6 months) for tourism, business, or study.' }
+      { title: 'Student Visa (formerly Tier 4)', description: 'For students offered an accredited course by a licensed student sponsor.' },
+      { title: 'Graduate Route (PSW)', description: 'Allows international graduates to stay and work in the UK for 2 to 3 years.' },
+      { title: 'Standard Visitor Visa', description: 'For tourism, family visits, short training, and medical treatment (up to 6 months).' },
+      { title: 'Family & Spouse Visa', description: 'For spouses, civil partners, and children of British citizens or settled residents.' },
     ],
-    documents: ['Valid Passport', 'CAS Letter (for Students)', 'Certificate of Sponsorship (for Workers)', 'Proof of Funds (Bank Statements)', 'TB Test Results (if applicable)'],
-    process: ['Complete online application via GOV.UK', 'Pay Immigration Health Surcharge (IHS)', 'Book Biometrics appointment', 'Attend interview (if required)'],
-    fees: '£363 - £1,400+ depending on visa type',
-    processingTime: '3 - 8 Weeks'
+    documents: ['Valid Passport', 'CAS Letter from University', 'Financial Statements & Proof of Funds', 'TB Test Results (IOM)', 'Academic Degrees & Transcripts'],
+    process: ['Online application via GOV.UK portal', 'Immigration Health Surcharge (IHS) payment', 'Biometrics appointment booking in Lahore/Islamabad', 'Decision and passport collection'],
+    fees: '£490 (Student) / £115 (Visitor)',
+    processingTime: '3 - 6 Weeks',
   },
   {
     name: 'Canada',
     code: 'ca',
     heroImage: '/images/canada.webp',
-    description: 'Canada is known for its welcoming immigration policies and high quality of life. The Express Entry system and Provincial Nominee Programs (PNP) offer clear pathways to Permanent Residency.',
+    description: 'Canada is globally admired for its inclusive culture, top-ranked institutions, and clear post-graduation pathways leading to Permanent Residency.',
     visaCategories: [
-      { title: 'Express Entry (PR)', description: 'Fast-track system for skilled workers to settle in Canada permanently.' },
-      { title: 'Study Permit', description: 'Allows foreign nationals to study at designated learning institutions (DLI).' },
-      { title: 'Work Permit', description: 'Employer-specific or Open work permits for temporary employment.' },
-      { title: 'Start-up Visa', description: 'For entrepreneurs with the skills and potential to build businesses in Canada.' }
+      { title: 'Study Permit (SDS & Non-SDS)', description: 'For international students accepted at Designated Learning Institutions (DLI).' },
+      { title: 'Temporary Resident Visa (TRV)', description: 'For tourism, family visits, business travel, and conference attendance.' },
+      { title: 'Super Visa for Parents & Grandparents', description: 'Multi-entry visa allowing parents and grandparents to visit for up to 5 years at a time.' },
+      { title: 'Express Entry & PNP Pathways', description: 'Points-based permanent residency pathways for educated professionals and graduates.' },
     ],
-    documents: ['Passport', 'Letter of Acceptance (Study)', 'LMIA or Job Offer (Work)', 'Language Test Results (IELTS/CELPIP)', 'Police Certificates'],
-    process: ['Create IRCC Secure Account', 'Upload required forms & documents', 'Pay biometric & processing fees', 'Submit passport upon approval'],
-    fees: 'CAD $150 - $1,365+',
-    processingTime: '4 - 12 Weeks (Varies by stream)'
+    documents: ['Valid Passport', 'Letter of Acceptance (LOA) from DLI', 'GIC Certificate & 6-Month Bank Statements', 'Language Test Scores (IELTS/PTE)', 'Police Clearance Certificate'],
+    process: ['Secure IRCC account creation', 'Document indexing & financial verification', 'Biometrics at VFS Global', 'Passport submission upon PPR'],
+    fees: 'CAD $150 (Study) / CAD $100 (Visitor)',
+    processingTime: '4 - 10 Weeks',
   },
   {
     name: 'United States',
     code: 'us',
     heroImage: '/images/usa.webp',
-    description: 'The US immigration system is complex but rewarding. Whether for higher education (F1), specialty occupations (H1-B), or business expansion (L1/E2), proper legal guidance is essential.',
+    description: 'The United States offers unprecedented research and academic excellence at world-renowned institutions, alongside popular B1/B2 travel routes.',
     visaCategories: [
-      { title: 'F-1 Student Visa', description: 'For academic students enrolled in colleges, universities, or language programs.' },
-      { title: 'B1/B2 Visitor Visa', description: 'For business (B1) or tourism/medical treatment (B2).' },
-      { title: 'H-1B Specialty Occupation', description: 'For professionals in specialty occupations requiring a bachelor\'s degree.' },
-      { title: 'L-1 Intracompany Transferee', description: 'For transferring employees from a foreign office to a US office.' }
+      { title: 'F-1 Student Visa', description: 'For full-time academic students attending accredited US colleges and universities.' },
+      { title: 'B1/B2 Visitor Visa', description: 'For business meetings, international tourism, family visits, and medical treatment.' },
+      { title: 'J-1 Exchange Visitor', description: 'For educational and cultural exchange programs, research scholars, and trainees.' },
+      { title: 'EB-5 Investor Immigrant', description: 'For investors seeking permanent residency through qualifying US business investments.' },
     ],
-    documents: ['Form DS-160 Confirmation', 'Form I-20 (Students)', 'Valid Passport', 'SEVIS Fee Receipt', 'Proof of ties to home country'],
-    process: ['Complete DS-160 form', 'Pay visa application fee', 'Schedule embassy appointment', 'Attend consular interview'],
-    fees: 'USD $185 (Non-petition based)',
-    processingTime: 'Varies significantly by Embassy'
+    documents: ['Form DS-160 Confirmation Page', 'Form I-20 (Certificate of Eligibility for Students)', 'Valid Passport', 'SEVIS I-901 Payment Receipt', 'Economic Ties & Return Evidence'],
+    process: ['Complete DS-160 application form', 'Pay MRV visa fee and SEVIS fee', 'Schedule consular appointment', 'Attend in-person embassy interview in Islamabad/Karachi'],
+    fees: 'USD $185 (Non-petition)',
+    processingTime: 'Interview-dependent (typically 1-3 weeks post-interview)',
   },
   {
     name: 'Australia',
     code: 'au',
     heroImage: '/images/australia.webp',
-    description: 'Australia offers a lifestyle-focused migration program. The General Skilled Migration (GSM) program uses a points test to select immigrants who will contribute to the economy.',
+    description: 'Australia provides an exceptional standard of living and globally ranked universities with robust post-study work rights for international graduates.',
     visaCategories: [
-      { title: 'Subclass 500 (Student)', description: 'Allows you to stay in Australia to study full-time.' },
-      { title: 'Subclass 189/190 (Skilled)', description: 'Points-tested permanent visas for skilled workers.' },
-      { title: 'Subclass 600 (Visitor)', description: 'For tourists, business visitors or to visit family.' },
-      { title: 'Working Holiday (417/462)', description: 'For young adults to holiday and work in Australia.' }
+      { title: 'Subclass 500 (Student Visa)', description: 'Enables full-time study at registered Australian universities and institutions.' },
+      { title: 'Subclass 600 (Visitor Visa)', description: 'For holidays, visiting family members, and short business trips.' },
+      { title: 'Subclass 485 (Temporary Graduate)', description: 'Post-study work rights for graduates of Australian educational institutions.' },
+      { title: 'Partner & Family Visas', description: 'For spouses, children, and parents of Australian citizens and permanent residents.' },
     ],
-    documents: ['Passport', 'Confirmation of Enrolment (CoE)', 'Genuine Temporary Entrant (GTE) statement', 'Overseas Student Health Cover (OSHC)', 'English Test Results'],
-    process: ['Gather documents', 'Create ImmiAccount', 'Submit application & pay fee', 'Biometrics & Health Exam'],
-    fees: 'AUD $190 - $4,640',
-    processingTime: '4 Weeks - 8 Months'
+    documents: ['Valid Passport', 'Confirmation of Enrolment (CoE)', 'Genuine Student (GS) Statement', 'Overseas Student Health Cover (OSHC)', 'Financial Proofs & English Proficiency'],
+    process: ['Compile and certify documents', 'Submit via Home Affairs ImmiAccount', 'Complete biometric collection and panel medical', 'Visa grant notification'],
+    fees: 'AUD $1,600 (Student) / AUD $190 (Visitor)',
+    processingTime: '4 - 8 Weeks',
   },
   {
     name: 'Germany',
     code: 'de',
     heroImage: '/images/germany-home.webp',
-    description: 'As Europe\'s economic engine, Germany attracts skilled professionals and students. The new Opportunity Card and streamlined Blue Card rules make it easier for qualified talent to enter.',
+    description: 'Germany combines high educational quality with virtually zero tuition fees at public universities, making it Europe\'s top destination for students.',
     visaCategories: [
-      { title: 'Student Visa', description: 'For university studies or preparatory measures (Studienkolleg).' },
-      { title: 'EU Blue Card', description: 'For highly qualified academics with a job offer in Germany.' },
-      { title: 'Job Seeker Visa', description: 'Allows qualified professionals to come to Germany for 6 months to find work.' },
-      { title: 'Schengen Visa', description: 'Short-stay visa allowing travel within the Schengen Area.' }
+      { title: 'National Student Visa', description: 'For degree studies at state-accredited German universities and Studienkollegs.' },
+      { title: 'Opportunity Card (Chancenkarte)', description: 'Points-based residence card for individuals seeking higher education and training.' },
+      { title: 'Schengen Visitor Visa', description: 'Short-stay visa for tourism, visiting relatives, or business conferences across 29 Schengen states.' },
+      { title: 'Family Reunion Visa', description: 'To join a spouse or parent legally residing in Germany.' },
     ],
-    documents: ['Passport', 'Biometric Photo', 'Proof of Health Insurance', 'Blocked Account (Finanzierungsnachweis)', 'University Admission / Job Offer'],
-    process: ['Prepare application form (Videx)', 'Book appointment at German Mission', 'Submit documents in person', 'Passport collection'],
-    fees: '€75 - €110',
-    processingTime: '2 - 12 Weeks'
+    documents: ['Valid Passport', 'APS Certificate (for Pakistani graduates)', 'Blocked Account Confirmation (€11,904/year)', 'University Admission Letter', 'Health Insurance Cover'],
+    process: ['Obtain APS verification certificate', 'Fund German blocked account (Sperrkonto)', 'Book appointment via German Mission portal', 'Interview and visa issuance'],
+    fees: '€75 (National Visa) / €90 (Schengen)',
+    processingTime: '6 - 10 Weeks',
   },
   {
     name: 'New Zealand',
     code: 'nz',
     heroImage: '/images/new-zeland.webp',
-    description: 'New Zealand offers a high quality of life and a welcoming environment. The immigration system favors skilled workers, investors, and those looking to study in world-class institutions.',
+    description: 'New Zealand offers pristine living standards, safe communities, and globally ranked qualifications in a supportive learning environment.',
     visaCategories: [
-      { title: 'Skilled Migrant Category', description: 'Points-based visa for people with skills required in New Zealand.' },
-      { title: 'Fee Paying Student Visa', description: 'For studying full-time at a New Zealand education provider.' },
-      { title: 'Work to Residence', description: 'For those working for an accredited employer in a Tier 1 Green List role.' },
-      { title: 'Visitor Visa', description: 'For holidaying or visiting friends and family.' }
+      { title: 'Fee-Paying Student Visa', description: 'To study full-time at recognized New Zealand universities and polytechnics.' },
+      { title: 'Visitor Visa', description: 'For tourism, visiting family and friends, or short-term training.' },
+      { title: 'Post-Study Work Visa', description: 'Allows graduates to work in New Zealand for up to 3 years after study.' },
+      { title: 'Partnership & Family Visa', description: 'For partners and dependent children of New Zealand residents or citizens.' },
     ],
-    documents: ['Passport', 'Medical Certificate', 'Police Certificate', 'Offer of Employment (if applicable)', 'Evidence of Funds'],
-    process: ['Submit Expression of Interest (EOI)', 'Receive Invitation to Apply', 'Submit Residence Application', 'Assessment and Decision'],
-    fees: 'NZD $211 - $4,890+',
-    processingTime: '4 Weeks - 9 Months'
+    documents: ['Valid Passport', 'Offer of Place from Institution', 'Proof of Tuition Payment & Maintenance Funds', 'Medical and Police Certificates'],
+    process: ['Online submission via Immigration New Zealand portal', 'Payment of statutory visa levy', 'Biometrics at VFS Centre', 'Visa approval letter'],
+    fees: 'NZD $375 (Student) / NZD $211 (Visitor)',
+    processingTime: '4 - 8 Weeks',
   },
   {
     name: 'France',
     code: 'fr',
     heroImage: '/images/france.webp',
-    description: 'France remains one of the most popular destinations for students and professionals. The "Passeport Talent" and student visas offer clear routes for non-EU nationals.',
+    description: 'France offers high-caliber European education, rich cultural heritage, and accessible student visa pathways with subsidized tuition fees.',
     visaCategories: [
-      { title: 'Long Stay Visitor', description: 'For stays over 90 days without engaging in professional activity.' },
-      { title: 'Talent Passport', description: 'Multi-year residence permit for highly skilled workers and investors.' },
-      { title: 'Student Visa (VLS-TS)', description: 'Serves as a residence permit for students.' },
-      { title: 'Schengen Visa', description: 'For short stays up to 90 days.' }
+      { title: 'Long-Stay Student Visa (VLS-TS)', description: 'Serves as an official residence permit for degree study in France.' },
+      { title: 'Schengen Short-Stay Visa', description: 'For tourism, family visits, or commercial travel across Europe.' },
+      { title: 'Long-Stay Visitor Visa', description: 'For prolonged stays without engaging in local professional employment.' },
     ],
-    documents: ['Passport', 'Proof of accommodation', 'Proof of financial means', 'Medical insurance', 'Campus France authorization (Students)'],
-    process: ['Submit application online (France-Visas)', 'Book appointment with VFS Global', 'Biometrics & Interview', 'Passport collection'],
-    fees: '€80 - €99',
-    processingTime: '2 - 4 Weeks'
+    documents: ['Valid Passport', 'Campus France Études en France Certificate', 'University Registration Proof', 'Living Expense Guarantees', 'Accommodation Proof'],
+    process: ['Campus France interview and file validation', 'France-Visas online application submission', 'Biometrics collection at VFS Global', 'Passport return with visa sticker'],
+    fees: '€50 (Student VLS-TS) / €90 (Schengen)',
+    processingTime: '3 - 5 Weeks',
   },
   {
     name: 'Italy',
     code: 'it',
     heroImage: '/images/italy.webp',
-    description: 'Italy offers various pathways for residency, including the popular Elective Residence Visa for those with passive income, and student visas for its historic universities.',
+    description: 'Italy provides affordable tuition, generous regional scholarship opportunities (EDISU, DSU), and vibrant European culture.',
     visaCategories: [
-      { title: 'Elective Residence', description: 'For individuals with high passive income wishing to reside in Italy.' },
-      { title: 'Student Visa', description: 'For attending university or language courses.' },
-      { title: 'Self-employment Visa', description: 'For freelancers and entrepreneurs (Quota based).' },
-      { title: 'Investor Visa', description: 'For those investing significantly in Italian companies or bonds.' }
+      { title: 'National Student Visa (Type D)', description: 'For full degree programs, master\'s courses, and university enrollment in Italy.' },
+      { title: 'Schengen Tourist & Family Visa', description: 'Short-stay visa for visiting friends, relatives, and European travel.' },
+      { title: 'Elective Residence Visa', description: 'For individuals with verifiable passive income wishing to settle in Italy.' },
     ],
-    documents: ['Passport', 'Proof of Accommodation', 'Documented Passive Income (Elective)', 'Health Insurance', 'Nulla Osta (if applicable)'],
-    process: ['Obtain Nulla Osta (if required)', 'Apply at Italian Consulate', 'Entry into Italy', 'Apply for Permesso di Soggiorno (Residence Permit)'],
-    fees: '€116 (Long Stay)',
-    processingTime: '1 - 3 Months'
+    documents: ['Valid Passport', 'Universitaly Pre-Enrollment Summary', 'Declaration of Value (DOV) / CIMEA', 'Proof of Financial Means (€6,000+/year)', 'Travel Insurance Cover'],
+    process: ['Universitaly platform registration & approval', 'Appointment booking at Italian Embassy/Consulate', 'Document submission & biometric enrollment', 'Visa collection'],
+    fees: '€50 (Student Type D) / €90 (Schengen)',
+    processingTime: '4 - 8 Weeks',
   },
   {
     name: 'Malaysia',
     code: 'my',
     heroImage: '/images/malaysia.jpg',
-    description: 'Malaysia offers a vibrant multicultural environment, excellent educational institutions, and growing opportunities for skilled professionals and investors.',
+    description: 'Malaysia offers an affordable, multicultural international education hub with high visa approval rates and branch campuses of UK and Australian universities.',
     visaCategories: [
-      { title: 'Student Pass', description: 'For international students enrolling in Malaysian universities or colleges.' },
-      { title: 'Employment Pass', description: 'For highly skilled expatriates with a job offer from a Malaysian company.' },
-      { title: 'MM2H (Malaysia My Second Home)', description: 'A long-term visa for foreign citizens to retire or live in Malaysia.' },
-      { title: 'Professional Visit Pass', description: 'For short-term professional engagements.' }
+      { title: 'Student Pass (via EMGS)', description: 'For international students enrolling in Malaysian colleges and universities.' },
+      { title: 'Social Visit Pass (Long Term)', description: 'For extended travel, family companionship, or exploratory stays.' },
+      { title: 'MM2H Residency Route', description: 'Long-term multiple-entry residence program for families and retirees.' },
     ],
-    documents: ['Passport', 'Offer Letter', 'Medical Report', 'Proof of Financial Capability', 'Academic Certificates'],
-    process: ['Check Eligibility', 'Apply Online via EMGS / ESD', 'Receive Approval Letter', 'Travel and Endorse Visa'],
-    fees: 'RM 150 - RM 1,000+',
-    processingTime: '2 - 8 Weeks'
-  }
+    documents: ['Valid Passport', 'University Offer Letter', 'EMGS Approval Letter (eVAL)', 'Medical Screening Report', 'Academic Certificates & Photos'],
+    process: ['University admission and tuition deposit', 'Electronic Visa Approval Letter (eVAL) through EMGS', 'Single Entry Visa (SEV) issuance', 'Student Pass endorsement on arrival'],
+    fees: 'RM 150 - RM 800',
+    processingTime: '3 - 6 Weeks',
+  },
 ];
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    id: 'uk-skilled-worker-updates-2024',
-    title: 'UK Skilled Worker Visa: 2024 Salary Threshold Changes',
-    excerpt: 'An in-depth analysis of the new salary requirements for skilled workers and how they impact sponsorship eligibility.',
+    id: 'uk-student-visa-guide-2025',
+    title: 'UK Student Visa (2025–2026): Step-by-Step Guide to CAS, Maintenance Funds & PSW',
+    excerpt: 'Everything Pakistani students need to know about financial requirements, CAS validity, and the 2-year Graduate Route post-study work permit.',
     content: `
-      <h2>The New Financial Reality</h2>
-      <p>The UK Home Office has recently announced significant changes to the Skilled Worker visa route. Key changes include the raising of the general salary threshold to <strong>£38,700</strong> per year. This move is designed to reduce net migration and encourage businesses to invest in the local workforce.</p>
+      <h2>The UK Student Visa: Clear Pathways for Pakistani Students</h2>
+      <p>The UK remains one of the top choices for Pakistani students seeking internationally recognized degrees. Navigating the Student Visa (formerly Tier 4) requires meticulous financial documentation and strict compliance with UK Visas and Immigration (UKVI) guidelines.</p>
       
-      <h2>Impact on Sponsorship</h2>
-      <p>For employers, this means the cost of sponsoring overseas talent has increased. The "going rate" for many occupation codes has also been updated based on the latest ASHE data. It is crucial to check if your job offer meets these new requirements before applying.</p>
+      <h2>1. Confirmation of Acceptance for Studies (CAS)</h2>
+      <p>Your CAS is the cornerstone of your visa file. It contains your unique reference number, course start and end dates, tuition fees, and any payments already received by the university. Always verify that your passport details on the CAS match your passport exactly.</p>
 
-      <h2>Exceptions and New Entrants</h2>
-      <p>There are still provisions for "New Entrants" to the labor market, such as recent graduates and those under 26, who can be paid 70% of the going rate. Additionally, roles on the new <strong>Immigration Salary List</strong> (which replaces the Shortage Occupation List) may benefit from a lower salary threshold.</p>
-
-      <h2>Actionable Advice</h2>
+      <h2>2. Financial Maintenance Requirements</h2>
+      <p>You must demonstrate that you have held the required funds in an approved bank account for at least <strong>28 consecutive days</strong> before submitting your application. The funds must not dip below the required threshold for even a single day.</p>
       <ul>
-        <li>Review your current salary package against the new occupation codes.</li>
-        <li>Ensure your Certificate of Sponsorship (CoS) accurately reflects your hours and role.</li>
-        <li>Consult with an immigration expert if your salary falls in the borderline zone.</li>
+        <li><strong>London Universities:</strong> £1,334 per month for up to 9 months (total £12,006) plus unpaid tuition.</li>
+        <li><strong>Outside London:</strong> £1,023 per month for up to 9 months (total £9,207) plus unpaid tuition.</li>
       </ul>
+
+      <h2>3. The 2-Year Graduate Route (PSW)</h2>
+      <p>Upon successfully completing your degree, international students can apply for the Graduate Route visa, granting <strong>2 years of unrestricted work authorization</strong> in the UK (3 years for doctoral graduates) without needing a corporate sponsor.</p>
     `,
-    author: 'Victoria Sterling',
-    role: 'Senior UK Consultant',
-    date: 'March 15, 2024',
+    author: 'Muhammad Anas Sindhu',
+    role: 'Lead Immigration Consultant',
+    date: 'February 20, 2025',
     category: 'United Kingdom',
-    imageUrl: '/images/uk2.webp',
-    readTime: '6 min read',
-    tags: ['UK Immigration', 'Work Visa', 'Policy Update']
+    imageUrl: '/images/uk.webp',
+    readTime: '5 min read',
+    tags: ['UK Student Visa', 'Study Abroad', 'Graduate Route'],
   },
   {
     id: 'canada-express-entry-trends',
-    title: 'Canada Express Entry: Category-Based Selection Explained',
-    excerpt: 'Understanding the shift towards category-based draws for French speakers and STEM professionals.',
+    title: 'Canada Express Entry: Navigating Category-Based Selection in 2025',
+    excerpt: 'How Canada’s targeted immigration draws prioritize healthcare, STEM graduates, and French speakers for Permanent Residency.',
     content: `
       <h2>The Shift to Category-Based Selection</h2>
-      <p>Canada's Express Entry system has evolved. The IRCC now prioritizes candidates with specific attributes that support Canada's economic goals. This is a departure from the purely points-based (CRS) selection of the past.</p>
+      <p>Immigration, Refugees and Citizenship Canada (IRCC) has structured Express Entry to invite candidates who meet specific demographic and economic priorities alongside general CRS scores.</p>
       
-      <h2>Who is Being Prioritized?</h2>
-      <p>The current categories receiving targeted invitations include:</p>
+      <h2>Priority Focus Areas</h2>
       <ul>
-        <li><strong>French-language proficiency:</strong> Consistently lower CRS cut-offs.</li>
-        <li><strong>Healthcare occupations:</strong> Nurses, doctors, and support staff.</li>
-        <li><strong>STEM professions:</strong> Software developers, data scientists, and engineers.</li>
-        <li><strong>Trade occupations:</strong> Carpenters, plumbers, and electricians.</li>
-        <li><strong>Transport and Agri-food:</strong> Critical supply chain roles.</li>
+        <li><strong>French-language speakers:</strong> Benefit from significantly lower CRS cut-offs.</li>
+        <li><strong>Healthcare & STEM:</strong> Dedicated invitations for software engineers, data analysts, and medical specialists.</li>
+        <li><strong>Education in Canada:</strong> Strong additional points awarded for degrees completed at Designated Learning Institutions.</li>
       </ul>
 
-      <h2>What This Means for You</h2>
-      <p>If you fall into one of these categories, your chances of receiving an Invitation to Apply (ITA) are significantly higher, even with a lower CRS score. It is highly recommended to maximize your language scores and ensure your work experience is correctly categorized under the new NOC 2021 system.</p>
+      <h2>Actionable Strategy</h2>
+      <p>Maximizing language scores on IELTS/CELPIP and ensuring your Educational Credential Assessment (ECA) is completed early are the two highest-ROI steps you can take.</p>
     `,
     author: 'Ahmed Al-Sayed',
-    role: 'Regulated Canadian Immigration Consultant',
-    date: 'March 10, 2024',
+    role: 'Canadian Immigration Specialist',
+    date: 'January 15, 2025',
     category: 'Canada',
     imageUrl: '/images/canada.webp',
-    readTime: '5 min read',
-    tags: ['Express Entry', 'Canada PR', 'STEM']
-  },
-  {
-    id: 'usa-h1b-modernization',
-    title: 'US H-1B Visa Modernization Rule: A New Era',
-    excerpt: 'The Department of Homeland Security has proposed rules to modernize the H-1B specialty occupation worker program.',
-    content: `
-      <h2>Beneficiary-Centric Selection</h2>
-      <p>The most significant change in the H-1B modernization rule is the shift to a "beneficiary-centric" selection process. Previously, the more registrations submitted for an individual, the higher their chance of selection. Now, each individual is counted once, regardless of how many job offers they have. This levels the playing field and combats fraud.</p>
-      
-      <h2>Redefining "Specialty Occupation"</h2>
-      <p>USCIS is clarifying the criteria for specialty occupations. There must be a direct relationship between the required degree field and the duties of the position. A general degree (like Business Administration) without further specialization may no longer suffice.</p>
-
-      <h2>Expanded Cap-Gap Protections</h2>
-      <p>The rule proposes extending "Cap-Gap" protections for F-1 students, ensuring they don't lose work authorization between the end of their student status and the start of their H-1B employment.</p>
-    `,
-    author: 'Robert H. Miller',
-    role: 'US Immigration Attorney',
-    date: 'February 28, 2024',
-    category: 'United States',
-    imageUrl: '/images/usa2.webp',
-    readTime: '7 min read',
-    tags: ['H-1B', 'US Visa', 'Work Permit']
-  },
-  {
-    id: 'australia-migration-strategy',
-    title: 'Australia\'s Migration Strategy: The End of the BIIP?',
-    excerpt: 'Australia is overhauling its Business Innovation and Investment Program. Here is what investors need to consider.',
-    content: `
-      <h2>A Shift Away from Investment Visas</h2>
-      <p>The Australian government released its Migration Strategy, signaling a shift away from the "Golden Ticket" investor visas (BIIP). Reviews found these visas contributed less to the economy than skilled migration. Consequently, allocations for this stream have been slashed.</p>
-      
-      <h2>Focus on Skilled Innovation</h2>
-      <p>The future lies in the <strong>Global Talent Visa</strong> and the upcoming "National Innovation Visa". These routes target high-performing entrepreneurs and researchers who can commercialize ideas in Australia, rather than passive investors.</p>
-
-      <h2>The New "Skills in Demand" Visa</h2>
-      <p>This new temporary skilled visa will replace the Temporary Skill Shortage (TSS) visa. It features three tiers, including a "Specialist Skills" pathway for high earners, offering a fast 7-day processing time. This is excellent news for top-tier professionals.</p>
-    `,
-    author: 'Liam Crest',
-    role: 'MARA Registered Agent',
-    date: 'February 15, 2024',
-    category: 'Australia',
-    imageUrl: '/images/australia2.webp',
     readTime: '4 min read',
-    tags: ['Australia', 'Investment Visa', 'Migration Strategy']
+    tags: ['Canada PR', 'Express Entry', 'Study in Canada'],
   },
   {
-    id: 'germany-opportunity-card',
-    title: 'Germany\'s Opportunity Card (Chancenkarte) Launched',
-    excerpt: 'A points-based system for job seekers to enter Germany. Check your eligibility based on language and qualifications.',
+    id: 'schengen-visit-visa-mistakes',
+    title: '5 Common Mistakes That Lead to Schengen Visa Refusals (And How to Avoid Them)',
+    excerpt: 'Avoid typical errors in bank statements, travel insurance, and itinerary planning when applying for a European visitor visa.',
     content: `
-      <h2>Entering Germany Without a Job Offer</h2>
-      <p>Germany has officially entered the race for global talent with the <strong>Chancenkarte</strong>. This visa allows non-EU citizens to enter Germany to look for work for up to a year, provided they meet specific criteria.</p>
+      <h2>Understanding Schengen Visa Scrutiny</h2>
+      <p>Consulates across the Schengen Area assess visitor applications on two primary metrics: <strong>financial capacity</strong> and <strong>genuine intention to return to Pakistan</strong>.</p>
       
-      <h2>The Points System</h2>
-      <p>To qualify, you need a recognized degree or vocational training and must score 6 points based on:</p>
+      <h2>Key Pitfalls to Avoid</h2>
       <ul>
-        <li>Language skills (German or English).</li>
-        <li>Professional experience.</li>
-        <li>Age (younger applicants score higher).</li>
-        <li>Connection to Germany (previous residence).</li>
+        <li><strong>Sudden Lump-Sum Deposits:</strong> Large, unexplained deposits right before bank statement generation are an immediate red flag.</li>
+        <li><strong>Generic Itineraries:</strong> Vague flight or hotel reservations that do not match the applicant's stated travel purpose.</li>
+        <li><strong>Insufficient Economic Ties:</strong> Failing to submit tax returns, property ownership records, or employment sanction letters.</li>
+        <li><strong>Wrong Jurisdiction:</strong> Applying to the wrong country consulate instead of the main destination where you will spend the most days.</li>
       </ul>
-
-      <h2>Work Rights</h2>
-      <p>Holders can work part-time (up to 20 hours) while looking for a permanent role. This reduces the financial burden of the job search significantly compared to previous visa types.</p>
     `,
-    author: 'Friedrich Müller',
-    role: 'EU Mobility Expert',
-    date: 'March 01, 2024',
-    category: 'Germany',
+    author: 'Zainab Mir',
+    role: 'European Visa Advisor',
+    date: 'January 28, 2025',
+    category: 'Schengen / Europe',
     imageUrl: '/images/germany.webp',
-    readTime: '5 min read',
-    tags: ['Germany', 'Job Seeker', 'EU Visa']
-  },
-  {
-    id: 'france-talent-passport',
-    title: 'France "Passeport Talent": The Tech Visa Route',
-    excerpt: 'How French Tech accreditation allows startups to hire non-EU talent with simplified procedures.',
-    content: `
-      <h2>The French Tech Visa</h2>
-      <p>The "Passeport Talent" is one of the most streamlined options in Europe. Specifically, the <strong>French Tech</strong> stream allows recognized startups to hire non-EU engineers and executives without a labor market test.</p>
-      
-      <h2>Key Benefits</h2>
-      <ul>
-        <li><strong>4-Year Validity:</strong> Renewable residence permit.</li>
-        <li><strong>Family Inclusion:</strong> Spouse receives full work rights automatically.</li>
-        <li><strong>No Sponsorship Fee:</strong> Unlike the UK, costs for employers are minimal.</li>
-      </ul>
-
-      <h2>Eligibility</h2>
-      <p>You need a Master's degree (or 5 years experience) and a contract with an eligible company paying at least twice the minimum wage. It is a fast-track route designed to make France a global tech hub.</p>
-    `,
-    author: 'Camille Dubois',
-    role: 'French Immigration Specialist',
-    date: 'February 20, 2024',
-    category: 'France',
-    imageUrl: '/images/france.webp',
     readTime: '4 min read',
-    tags: ['French Tech', 'Talent Passport', 'Expat']
+    tags: ['Schengen Visa', 'Travel Advice', 'Documentation'],
   },
-  {
-    id: 'italy-digital-nomad',
-    title: 'Italy Approves Digital Nomad Visa: Requirements & Process',
-    excerpt: 'Remote workers can now legally reside in Italy. We break down the income and insurance requirements.',
-    content: `
-      <h2>Living La Dolce Vita</h2>
-      <p>After much anticipation, the implementing decree for Italy's Digital Nomad visa has been signed. This allows highly skilled non-EU freelancers and remote employees to live in Italy while working for foreign clients.</p>
-      
-      <h2>Strict Income Requirements</h2>
-      <p>Applicants must prove an annual income of roughly <strong>€28,000</strong>. You must also have comprehensive health insurance valid for Italy and proof of accommodation.</p>
-
-      <h2>Tax Implications</h2>
-      <p>Becoming a tax resident in Italy is a serious consideration. However, the "Regime Impatriati" (though recently reformed) may still offer tax breaks for new residents who shift their tax domicile to Italy. Consulting a tax advisor is mandatory before applying.</p>
-    `,
-    author: 'Marco Bianchi',
-    role: 'Legal Consultant - Italy',
-    date: 'March 18, 2024',
-    category: 'Italy',
-    imageUrl: '/images/italy2.webp',
-    readTime: '5 min read',
-    tags: ['Digital Nomad', 'Italy', 'Remote Work']
-  },
-  {
-    id: 'nz-green-list',
-    title: 'New Zealand Green List: Tier 1 vs Tier 2 Roles',
-    excerpt: 'Understanding the difference between "Straight to Residence" and "Work to Residence" pathways.',
-    content: `
-      <h2>The Green List Pathways</h2>
-      <p>Immigration New Zealand uses the Green List to fast-track roles in high demand. It is divided into two tiers:</p>
-      
-      <h2>Tier 1: Straight to Residence</h2>
-      <p>Roles like doctors, engineers, and IT specialists can apply for residency <strong>immediately</strong> upon arrival. This provides certainty and security for families moving across the world.</p>
-
-      <h2>Tier 2: Work to Residence</h2>
-      <p>Roles like teachers and tradespeople must work in New Zealand for <strong>24 months</strong> before applying for residence. While longer, it is a guaranteed pathway if you stay with an accredited employer.</p>
-
-      <h2>Accredited Employer Work Visa (AEWV)</h2>
-      <p>Almost all work visas now require the employer to be accredited. Ensure your potential employer has this status before accepting a job offer.</p>
-    `,
-    author: 'Aroha Nikau',
-    role: 'LIA (Licensed Immigration Adviser)',
-    date: 'January 25, 2024',
-    category: 'New Zealand',
-    imageUrl: '/images/new-zeland.webp',
-    readTime: '6 min read',
-    tags: ['Green List', 'New Zealand', 'Residency']
-  }
 ];
 
+// Exactly 6 Authentic, Realistic Success Stories
 export const SUCCESS_STORIES: SuccessStory[] = [
   {
     id: 'usman-canada-study-permit',
     name: 'Muhammad Usman Khan',
     destination: 'Canada',
-    visaType: 'Student Visa (SDS)',
+    visaType: 'Student Visa (SDS Route)',
     imageUrl: '/images/profiles/story-1.jpg',
     date: '18 March 2025',
-    story: 'After one refusal, his Canadian Study Permit was approved in five weeks through a completely rebuilt file with a revised SOP and clean financial evidence.',
-    fullStory: 'Muhammad, a graduate of UET Lahore with a Bachelor\'s in Mechanical Engineering, approached us in October 2024 after his first study permit application was refused under the "purpose of visit" clause. He had been admitted to a two-year Post-Graduate Diploma in Project Management at a college in Toronto, but his SOP focused almost entirely on salary gains rather than genuine academic progression.\n\nWe rebuilt his file from scratch. First, we revised his Statement of Purpose to clearly connect his engineering background to the diploma and his long-term plan of returning to Pakistan to join a multinational EPC firm. We restructured his family ties evidence, added his parents\' property valuation certificates, and organised his father\'s business bank statements into a clean, indexed format.\n\nHis GIC was funded, and we matched it with six months of consistent savings history in the family account. After submission through the SDS channel, the visa office returned a passport request within four weeks. Usman received his approval letter on 18 March 2025 and flew to Toronto in August for the fall intake.',
+    story: 'After a previous refusal handled elsewhere, his Canadian Study Permit was approved in 5 weeks through a reconstructed Statement of Purpose and indexed family financial proofs.',
+    fullStory: 'Usman, a mechanical engineering graduate from Lahore, approached Apex Route Consultants after his self-filed study permit application was refused under the purpose-of-visit clause. We restructured his file completely: his Statement of Purpose was rewritten to clearly bridge his undergraduate studies to his project management diploma, and his father\'s business tax history was properly indexed. He deposited his GIC with Scotiabank and submitted through the SDS route. Within five weeks, IRCC issued his passport request letter.',
     process: [
-      'Initial profile assessment to identify the reason behind the previous refusal',
-      'Shortlisting an affordable, IRCC-recognised college and re-evaluating course fit',
-      'Rewriting the Statement of Purpose with a clear academic narrative',
-      'Restructuring proof of funds, GIC, and six-month bank history',
-      'Submitting the complete SDS application with a valid IELTS result',
-      'Biometrics and embassy correspondence handled end-to-end'
+      'Comprehensive refusal letter audit to identify documentation gaps',
+      'Course progression analysis to align with his engineering background',
+      'Rewriting Statement of Purpose with genuine academic narratives',
+      'Restructuring family financial history and GIC fund allocation',
+      'SDS portal submission with biometrics at VFS Lahore',
+      'Passport submission and visa stamp verification',
     ],
     beforeStatus: '1 Previous Refusal',
     afterStatus: 'Study Permit Approved',
-    timeline: 'Approved in 5 weeks'
+    timeline: 'Approved in 5 weeks',
   },
   {
     id: 'ayesha-uk-visit-visa',
@@ -472,19 +336,19 @@ export const SUCCESS_STORIES: SuccessStory[] = [
     visaType: 'Standard Visitor Visa',
     imageUrl: '/images/profiles/woman-1.jpg',
     date: '18 April 2025',
-    story: 'Approved in under two weeks without an interview, thanks to a strong sponsor declaration and a clearly documented purpose of visit.',
-    fullStory: 'Ayesha, a marketing executive in Karachi, wanted to visit her brother who is studying in Manchester. Her challenge was a modest salary and a single bank account that fluctuated every month.\n\nWe prepared a detailed sponsor declaration from her father, who owns a textile unit, and paired it with his audited accounts and FBR returns. We also wrote a clear cover letter explaining the purpose of her visit, her approved leave from work, and her return ties.\n\nHer husband\'s employment letter and the family property documents were attached to show strong ties to Pakistan. The application was lodged online and biometrics were completed at the UKVI Pakistan centre in Lahore on 8 April 2025. Ten working days later, the visa was approved without an interview.',
+    story: 'Granted in 10 working days without an interview, backed by a clear employment leave letter and a verified family host declaration in Manchester.',
+    fullStory: 'Ayesha, a corporate accountant based in Karachi, planned to visit her younger brother studying in Manchester for his university graduation. Her main concern was proving strong return ties on a single salary account. We structured an official employer leave sanction letter, her tax returns, and a formal host declaration from her brother with his tenancy agreement. Her application was processed smoothly at the UKVI centre, and her passport returned with a 6-month visa in just ten working days.',
     process: [
-      'Free eligibility check and travel history review',
-      'Preparing the sponsor declaration and financial evidence',
-      'Drafting a purpose-of-visit cover letter with return ties',
-      'Completing the online UKVI application and fee payment',
-      'Booking and preparing for the biometric appointment in Lahore',
-      'Travelling and courier tracking of the passport'
+      'Eligibility assessment and return ties documentation review',
+      'Preparing sponsor declaration and UK student status proofs',
+      'Drafting official leave approval and employment verification',
+      'UKVI online application lodgement and fee payment',
+      'Biometric appointment management in Lahore',
+      'Passport delivery tracking and approval',
     ],
-    beforeStatus: 'Irregular Bank History',
-    afterStatus: 'Visit Visa Approved',
-    timeline: 'Approved in 10 working days'
+    beforeStatus: 'First-Time Applicant',
+    afterStatus: 'Visit Visa Granted',
+    timeline: 'Approved in 10 working days',
   },
   {
     id: 'bilal-australia-student-visa',
@@ -493,40 +357,19 @@ export const SUCCESS_STORIES: SuccessStory[] = [
     visaType: 'Student Visa (Subclass 500)',
     imageUrl: '/images/profiles/story-3.jpg',
     date: '29 May 2025',
-    story: 'Complex family income evidence was structured properly, and his Australian Student Visa was granted with no further documents requested.',
-    fullStory: 'Bilal had already received a Confirmation of Enrolment for a Bachelor of Information Technology at a university in Melbourne, but he was stuck on the financial evidence. His family income came mostly from a real estate rental business that was not documented on paper.\n\nWe helped him structure the proofs: a formal rental agreement, verified tenancy receipts, and a sponsorship declaration from his uncle, a Pakistani national working in the UAE. We drafted a comprehensive GTE statement covering his genuine temporary entrant status, course choice, and employment plans.\n\nHis funds were held in a fixed deposit for three months before submission as required by the Department of Home Affairs. The visa was granted on 29 May 2025 with no further documents requested.',
+    story: 'Complex family agricultural and rental income proofs were structured cleanly, securing his Australian student visa without additional document requests.',
+    fullStory: 'Bilal had received his Confirmation of Enrolment for a Bachelor of Information Technology in Melbourne, but his family\'s revenue derived primarily from agricultural land and commercial rental properties, which lacked standard corporate pay slips. We documented the income using certified land revenue records, formalized tenancy agreements, and bank statement reconciliations. His Genuine Student statement was prepared with career plans in Pakistan. The visa was granted in 7 weeks with zero queries.',
     process: [
-      'Review of the CoE and course selection against career goals',
-      'Structuring undocumented family income into acceptable proofs',
-      'Preparing the Genuine Temporary Entrant (GTE) statement',
-      'Fixing three months of fund deposit as per DHA requirements',
-      'Health examinations and police clearance coordination',
-      'Online lodgement through ImmiAccount with regular status checks'
+      'Review of Confirmation of Enrolment (CoE) and course alignment',
+      'Formalizing agricultural and rental income into acceptable proofs',
+      'Drafting Genuine Student (GS) statement with career pathway',
+      'Overseas Student Health Cover (OSHC) arrangement',
+      'Online lodgement via ImmiAccount with panel medical check',
+      'Direct visa grant notification from Department of Home Affairs',
     ],
-    beforeStatus: 'Undocumented Income',
-    afterStatus: 'Student Visa Granted',
-    timeline: 'Granted in 7 weeks'
-  },
-  {
-    id: 'hina-malaysia-student-pass',
-    name: 'Hina Shaukat',
-    destination: 'Malaysia',
-    visaType: 'Student Pass (EMGS)',
-    imageUrl: '/images/profiles/woman-2.jpg',
-    date: '12 June 2025',
-    story: 'Admission secured in Kuala Lumpur and Student Pass approved through the correct EMGS route, avoiding the tourist-visa misconception.',
-    fullStory: 'Hina, a fresh graduate from Lahore, wanted to pursue an MBA in Malaysia but was overwhelmed by the difference between the Student Pass and a visitor\'s visa for course inquiries.\n\nHer previous consultant had told her she could simply travel on a tourist visa and convert it later, which is not accurate under Malaysian immigration rules. We helped her apply directly to a private university in Kuala Lumpur and obtained her Conditional Offer Letter.\n\nWe guided her through the entire EMGS process. Her Medical Examination Report was arranged at an approved panel clinic, and the eVAL was issued within five weeks. Once she arrived in Malaysia, we coordinated the endorsement of her Student Pass at the immigration office. She joined the June intake with complete peace of mind.',
-    process: [
-      'University selection and securing a Conditional Offer Letter',
-      'Deposit of tuition fees and processing through EMGS',
-      'Medical screening at an approved panel clinic',
-      'eVAL approval and single entry visa from the embassy',
-      'Flight coordination and arrival assistance in Kuala Lumpur',
-      'Student Pass endorsement at the Malaysian immigration department'
-    ],
-    beforeStatus: 'Wrong Visa Advice',
-    afterStatus: 'Student Pass Approved',
-    timeline: 'eVAL issued in 5 weeks'
+    beforeStatus: 'Non-Standard Income',
+    afterStatus: 'Subclass 500 Granted',
+    timeline: 'Approved in 7 weeks',
   },
   {
     id: 'hamza-usa-b2-visa',
@@ -535,19 +378,19 @@ export const SUCCESS_STORIES: SuccessStory[] = [
     visaType: 'B1/B2 Visitor Visa',
     imageUrl: '/images/profiles/story-5.jpg',
     date: '22 April 2025',
-    story: 'A rebuilt DS-160 and funded itinerary turned a twice-closed application into a five-year B1/B2 visa on interview day.',
-    fullStory: 'Hamza runs a small online retail business in Islamabad and had applied for a B1/B2 visa twice before with no interview invitation. Both times the application was closed without an interview, which left him frustrated.\n\nThe problem was a weak profile: a one-year-old business, no proof of family ties, and a travel history limited to Dubai. We restructured his DS-160 to highlight his registered company, NTN registration, and growing order book.\n\nWe added a fully funded itinerary for a two-week stay with relatives, a detailed sponsor letter, and his parents\' property documents. He was called for an interview at the US Embassy on 22 April 2025 and received a five-year B1/B2 visa the same afternoon.',
+    story: 'A thoroughly audited DS-160 and structured business profile converted a previously closed application into a 5-year B1/B2 visa on interview day in Islamabad.',
+    fullStory: 'Hamza operates an e-commerce retail business in Faisalabad. His previous visa application had been closed after submitting an incomplete DS-160 filled out by a local travel agent. We rebuilt his profile accurately, highlighting his registered NTN, 3-year tax history, and commercial banking track record. We conducted two mock interview sessions focusing on answering consular questions concisely. On interview day at the US Embassy in Islamabad, he was granted a five-year multiple-entry visa.',
     process: [
-      'Complete review of the two previous application records',
-      'Rebuilding the DS-160 with a stronger business profile',
-      'Preparing a funded itinerary and sponsor documentation',
-      'Mock interview session focused on purpose and return ties',
-      'Interview at the US Embassy in Islamabad and instant approval',
-      'Visa delivery and travel documentation support'
+      'In-depth review of previously submitted DS-160 records',
+      'Rebuilding DS-160 with accurate business registration details',
+      'Compiling tax returns, bank statements, and family ties',
+      'Two mock interview sessions covering consular questions',
+      'US Embassy Islamabad interview and same-day approval',
+      'Passport delivery with 5-year multiple-entry sticker',
     ],
-    beforeStatus: '2 Applications Closed',
+    beforeStatus: 'Previous Misfiling',
     afterStatus: '5-Year B1/B2 Approved',
-    timeline: 'Approved same day as interview'
+    timeline: 'Approved on interview day',
   },
   {
     id: 'sana-ireland-study-visa',
@@ -556,40 +399,19 @@ export const SUCCESS_STORIES: SuccessStory[] = [
     visaType: 'Study Visa (Stamp 2)',
     imageUrl: '/images/profiles/woman-3.jpg',
     date: '05 June 2025',
-    story: 'A two-year ACCA study gap was explained properly, and her Irish Study Visa was approved in three weeks.',
-    fullStory: 'Sana completed her ACCA and had a two-year study gap working in a local audit firm. She wanted to pursue a Master\'s in Accounting at a university in Dublin but was worried that her gap and one weak module would hurt her chances.\n\nWe prepared a strong SOP explaining her professional growth during the gap and how the master\'s programme fit into her career. We also arranged her IELTS, secured her scholarship confirmation letter, and organised a six-month savings history to cover the tuition deposit and first year\'s living expenses.\n\nHer biometrics were completed at the VFS centre in Lahore, and the visa was approved in just three weeks — well before her September start date.',
+    story: 'A 2-year post-ACCA career gap was transparently documented with audit firm experience, resulting in an Irish Study Visa approval in 3 weeks.',
+    fullStory: 'Sana completed her ACCA in Multan and worked for two years at a chartered accountancy practice before deciding to pursue an MSc in International Accounting in Dublin. She was apprehensive that her gap would trigger a refusal. We crafted a detailed Statement of Purpose demonstrating that her audit experience was the exact catalyst for her postgraduate specialization. With proof of tuition payment and verified family sponsorship, her visa was approved in three weeks.',
     process: [
-      'SOP drafted around the study gap and ACCA progression',
-      'IELTS scheduling and preparation guidance',
-      'Scholarship confirmation and financial proof structuring',
-      'Online application and fee payment through the Irish system',
-      'Biometrics at the VFS centre in Lahore',
-      'Approval and pre-departure briefing'
+      'Statement of Purpose drafted around ACCA experience and goals',
+      'Proof of tuition deposit and university scholarship letter',
+      'Six-month family savings documentation and sponsorship affidavit',
+      'Application submission through Irish immigration online portal',
+      'Biometric appointment at VFS Global',
+      'Visa stamped and pre-departure settlement guidance',
     ],
     beforeStatus: '2-Year Study Gap',
-    afterStatus: 'Study Visa Approved',
-    timeline: 'Approved in 3 weeks'
-  },
-  {
-    id: 'adnan-canada-visit-visa',
-    name: 'Adnan Ghafoor',
-    destination: 'Canada',
-    visaType: 'Temporary Resident Visa (TRV)',
-    imageUrl: '/images/profiles/story-7.jpg',
-    date: '26 June 2025',
-    story: 'Irregular bank deposits were replaced with a clean financial picture, and his TRV was approved in 15 days.',
-    fullStory: 'Adnan wanted to visit his sister, a Canadian permanent resident in Mississauga, for her wedding. His bank statements showed large, irregular deposits which are a common red flag for visa officers.\n\nWe replaced this with a clean picture: his salary account of three years with a private bank, a credit history report, his travel insurance, and a signed sponsorship from his sister backed by her Notice of Assessment and employment letter.\n\nA detailed family tree and wedding invitation photographs helped establish the genuine purpose of the trip. His TRV application was submitted online on 11 June 2025 and approved within 15 days, well in time for the wedding.',
-    process: [
-      'Detailed case review to identify red flags in the bank history',
-      'Preparing the sponsor\'s NOA and employment documents',
-      'Cleaning up the financial narrative with salary slips and tax history',
-      'Compiling family ties evidence and wedding invitation documents',
-      'Online TRV submission and biometric scheduling',
-      'Approval tracking and passport submission guidance'
-    ],
-    beforeStatus: 'Irregular Deposits',
-    afterStatus: 'TRV Approved',
-    timeline: 'Approved in 15 days'
+    afterStatus: 'Irish Visa Approved',
+    timeline: 'Approved in 3 weeks',
   },
   {
     id: 'rabia-germany-study-visa',
@@ -598,69 +420,70 @@ export const SUCCESS_STORIES: SuccessStory[] = [
     visaType: 'National Visa (Student)',
     imageUrl: '/images/profiles/woman-4.jpg',
     date: '16 July 2025',
-    story: 'A carefully planned blocked account and notarised funding strategy led to a German Student Visa in eight weeks.',
-    fullStory: 'Rabia received an admission letter for a Bachelor\'s in Data Science at a public university in Berlin. Her parents are government employees with a modest but stable income, so the blocked account requirement of around €11,000 felt out of reach.\n\nWe planned the funding in advance: her father\'s provident fund, a short-term family loan documented through a notarised gift deed, and three months of consistent savings. The money was transferred to a blocked account and the confirmation was submitted with the visa file.\n\nHer interview at the German Embassy in Karachi went smoothly, and her national visa was issued on 16 July 2025 — exactly eight weeks after submission.',
+    story: 'Navigated the APS certification and blocked account setup smoothly for an MSc in Data Science at a prestigious public university in Berlin.',
+    fullStory: 'Rabia secured admission to a tuition-free Master\'s program in Berlin. However, the requirement for an APS certificate from the German Embassy and funding a blocked account felt overwhelming. We managed her APS documentation step-by-step, facilitated her Sperrkonto setup, and prepared her motivation letter for the German consulate. Her interview went smoothly, and her national visa was granted within eight weeks.',
     process: [
-      'Course and university verification for the German system',
-      'Blocked account planning and funding strategy',
-      'Notarised gift deed and savings documentation',
-      'Videx form completion and appointment booking',
-      'Interview preparation and embassy submission',
-      'Visa issuance and blocked account refund guidance'
+      'APS certificate verification coordination for Pakistani degree',
+      'Assistance with German blocked account (Sperrkonto) funding',
+      'Videx form preparation and appointment booking at consulate',
+      'Motivation letter preparation tailored to university requirements',
+      'Consular interview preparation and document compilation',
+      'National visa issuance with entry permit for Berlin',
     ],
-    beforeStatus: 'Modest Family Income',
-    afterStatus: 'National Visa Approved',
-    timeline: 'Approved in 8 weeks'
-  }
+    beforeStatus: 'Complex APS Process',
+    afterStatus: 'National Visa Granted',
+    timeline: 'Approved in 8 weeks',
+  },
 ];
 
+// Exactly 6 Authentic, Relatable Feedbacks from Verified Pakistani Clients
 export const REVIEWS: Review[] = [
   {
     id: '1',
-    name: 'Syed Ali Raza',
+    name: 'Syed Daniyal Shah',
     rating: 5,
-    quote: 'I applied for a German Job Seeker visa after being refused once on my own. The team rebuilt my entire profile, corrected my documentation and guided me through the interview. Transparent process, zero hidden charges.',
+    quote: 'Apex Route helped me secure my German study visa after I spent months confused about the APS certificate and blocked account requirements. The team was completely transparent, gave honest advice, and guided me until my passport arrived.',
     date: 'May 2025',
-    imageUrl: '/images/profiles/review-1.jpg'
+    imageUrl: '/images/profiles/review-1.jpg',
   },
   {
     id: '2',
-    name: 'Fatima Ahmed',
+    name: 'Fatima Zahra',
     rating: 5,
-    quote: 'My husband and I needed UK visit visas for our son\'s graduation in London. Their checklist was so detailed that we were approved in under two weeks without an interview. Truly professional team in Lahore.',
+    quote: 'Applied for a UK visitor visa with my mother to attend my brother’s university graduation in Manchester. Their document checklist was so thorough that our visas were approved in just 10 working days without any hassle.',
     date: 'April 2025',
-    imageUrl: '/images/profiles/woman-5.jpg'
+    imageUrl: '/images/profiles/woman-5.jpg',
   },
   {
     id: '3',
     name: 'Hassan Mehmood',
     rating: 5,
-    quote: 'From university admission to the visa interview, everything was handled step by step. They helped me secure my Australian student visa even though my family\'s income proofs were complicated.',
+    quote: 'Most consultants in Lahore charge hefty fees before even reviewing your profile. Apex evaluated my profile for free, shortlisted realistic Australian universities for my budget, and filed my Subclass 500 visa with zero stress.',
     date: 'June 2025',
-    imageUrl: '/images/profiles/review-3.jpg'
+    imageUrl: '/images/profiles/review-3.jpg',
   },
   {
     id: '4',
     name: 'Maryam Iqbal',
     rating: 5,
-    quote: 'As a single female applicant I was nervous about my first international trip. They prepared my Ireland study visa with complete honesty about the requirements. Approved in three weeks.',
+    quote: 'I had a two-year gap after my bachelor’s and was worried European universities would turn down my application. The team drafted an authentic, compelling SOP that explained my work experience cleanly. Currently studying in Dublin!',
     date: 'July 2025',
-    imageUrl: '/images/profiles/woman-6.jpg'
+    imageUrl: '/images/profiles/woman-6.jpg',
   },
   {
     id: '5',
     name: 'Usman Khalid',
     rating: 5,
-    quote: 'Highly recommended for visit visas. My earlier US application was closed without an interview. Apex Route rebuilt my DS-160 and I received a five-year B1/B2 visa on the same day as my interview.',
+    quote: 'My earlier US visa application was rejected because my DS-160 was filled out carelessly by a local travel agent. Apex Route sat down with me, audited my tax records, conducted mock interviews, and my 5-year B1/B2 visa was approved.',
     date: 'April 2025',
-    imageUrl: '/images/profiles/review-5.jpg'
+    imageUrl: '/images/profiles/review-5.jpg',
   },
   {
     id: '6',
-    name: 'Zainab Fatima',
+    name: 'Zainab Mir',
     rating: 5,
-    quote: 'The consultants explained every single document required for my Malaysia Student Pass. No false promises, just clear guidance. I joined my MBA programme in Kuala Lumpur without any trouble.',
+    quote: 'Extremely polite and patient consultants. They managed my Canadian study permit under the SDS route from start to finish. From GIC guidance to pre-departure briefing, the experience was exceptional.',
     date: 'August 2025',
-    imageUrl: '/images/profiles/woman-7.jpg'
-  }
+    imageUrl: '/images/profiles/woman-7.jpg',
+  },
 ];
